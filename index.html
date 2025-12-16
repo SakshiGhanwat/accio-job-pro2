@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Responsive Signup Form with validation based on Figma design" />
+  <title>Signup Form</title>
+  <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/847/847969.png" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: #f4f6fb;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    header, footer {
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .container {
+      background: #ffffff;
+      padding: 30px;
+      width: 100%;
+      max-width: 420px;
+      border-radius: 10px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      margin-bottom: 5px;
+      color: #333;
+    }
+
+    p {
+      color: #666;
+      font-size: 14px;
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+
+    input[type="email"],
+    input[type="password"],
+    input[type="date"] {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #4f46e5;
+    }
+
+    .radio-group, .checkbox-group {
+      margin-top: 10px;
+    }
+
+    .radio-group label, .checkbox-group label {
+      font-weight: normal;
+      margin-right: 10px;
+    }
+
+    .error {
+      color: red;
+      font-size: 12px;
+      display: none;
+    }
+
+    .success {
+      color: green;
+      font-size: 14px;
+      margin-top: 10px;
+      display: none;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 20px;
+      padding: 12px;
+      background: #4f46e5;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #4338ca;
+    }
+
+    footer {
+      margin-top: 10px;
+      font-size: 12px;
+      color: #888;
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <header>
+      <h1>Create Account</h1>
+      <p>Please fill the details to sign up</p>
+    </header>
+
+    <main>
+      <form id="signupForm">
+
+        <label>Email</label>
+        <input type="email" id="email" required />
+        <div class="error" id="emailError">Invalid email address</div>
+
+        <label>Password</label>
+        <input type="password" id="password" required />
+        <div class="error" id="passwordError">Password must be at least 6 characters</div>
+
+        <label>Confirm Password</label>
+        <input type="password" id="confirmPassword" required />
+        <div class="error" id="confirmError">Passwords do not match</div>
+
+        <label>Date of Birth</label>
+        <input type="date" required />
+
+        <label>Gender</label>
+        <div class="radio-group">
+          <label><input type="radio" name="gender" required /> Male</label>
+          <label><input type="radio" name="gender" /> Female</label>
+        </div>
+
+        <div class="checkbox-group">
+          <label><input type="checkbox" required /> I agree to Terms & Conditions</label>
+        </div>
+
+        <button type="submit">Sign Up</button>
+
+        <div class="success" id="successMsg">Signup successful!</div>
+
+      </form>
+    </main>
+
+    <footer>
+      © 2025 Signup Project
+    </footer>
+
+  </div>
+
+  <script>
+    const form = document.getElementById('signupForm');
+    const email = document.getElementById('email');
+    const password = document.getElementById('password');
+    const confirmPassword = document.getElementById('confirmPassword');
+
+    const emailError = document.getElementById('emailError');
+    const passwordError = document.getElementById('passwordError');
+    const confirmError = document.getElementById('confirmError');
+    const successMsg = document.getElementById('successMsg');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      let valid = true;
+
+      // Email Validation
+      if (!email.value.includes('@')) {
+        emailError.style.display = 'block';
+        valid = false;
+      } else {
+        emailError.style.display = 'none';
+      }
+
+      // Password Validation
+      if (password.value.length < 6) {
+        passwordError.style.display = 'block';
+        valid = false;
+      } else {
+        passwordError.style.display = 'none';
+      }
+
+      // Confirm Password
+      if (password.value !== confirmPassword.value) {
+        confirmError.style.display = 'block';
+        valid = false;
+      } else {
+        confirmError.style.display = 'none';
+      }
+
+      if (valid) {
+        successMsg.style.display = 'block';
+        form.reset();
+      }
+    });
+  </script>
+
+</body>
+</html>
